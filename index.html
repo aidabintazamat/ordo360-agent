@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORDO 360 — Partner Program | ordo.education/agent</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #3db54a;
+    --green-dark: #2a8f35;
+    --green-light: #f0faf1;
+    --green-mid: #d4f0d7;
+    --gold: #e8a020;
+    --dark: #1a1a2e;
+    --text: #2d3748;
+    --gray: #718096;
+    --light: #f7fafc;
+    --white: #ffffff;
+    --border: #e2e8f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Onest', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+  /* ── LANG SWITCHER ── */
+  .lang-bar {
+    background: var(--dark);
+    padding: 8px 40px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    align-items: center;
+    font-size: 13px;
+  }
+  .lang-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    padding: 4px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Onest', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .lang-btn:hover { background: rgba(61,181,74,0.2); border-color: var(--green); color: white; }
+  .lang-btn.active { background: var(--green); border-color: var(--green); color: white; font-weight: 700; }
+  .lang-flag { font-size: 16px; line-height: 1; }
+
+  /* ── NAV ── */
+  nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-text { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+  .nav-logo-text span { color: var(--green); }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--gray); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: white !important;
+    padding: 10px 20px; border-radius: 8px;
+    font-weight: 600 !important; font-size: 14px !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--green-dark) !important; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    background: var(--green-light);
+    padding: 10px 40px;
+    font-size: 13px;
+    color: var(--gray);
+    border-bottom: 1px solid var(--green-mid);
+  }
+  .breadcrumb a { color: var(--green); text-decoration: none; }
+  .breadcrumb span { margin: 0 6px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0f2417 0%, #1a3d22 50%, #0f2417 100%);
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(61,181,74,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,160,32,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(61,181,74,0.15);
+    border: 1px solid rgba(61,181,74,0.3);
+    color: #6ee37a;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 0.3px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: #6ee37a;
+    border-radius: 50%;
+    animation: blink 2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 .green { color: #6ee37a; }
+  .hero h1 .gold { color: #f0c040; }
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .hero-stat-num span { color: #6ee37a; }
+  .hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+  /* ── SECTIONS ── */
+  .who-section { padding: 72px 40px; background: var(--white); }
+  .who-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 48px;
+  }
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .who-card {
+    background: var(--light);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .who-card:hover {
+    border-color: var(--green);
+    background: var(--green-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(61,181,74,0.12);
+  }
+  .who-emoji { font-size: 28px; margin-bottom: 12px; }
+  .who-card h3 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .who-card p { font-size: 13px; color: var(--gray); line-height: 1.5; }
+
+  /* ── INCOME ── */
+  .income-section { padding: 72px 40px; background: var(--light); }
+  .income-inner { max-width: 1100px; margin: 0 auto; }
+  .income-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    background: white;
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    width: fit-content;
+  }
+  .tab-btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--gray);
+    font-family: 'Onest', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--green);
+    color: white;
+    box-shadow: 0 4px 12px rgba(61,181,74,0.3);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .income-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .income-table thead tr { background: var(--dark); }
+  .income-table th {
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .income-table td {
+    padding: 18px 24px;
+    font-size: 15px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .income-table tr:last-child td { border-bottom: none; }
+  .income-table tr:hover td { background: var(--green-light); }
+  .income-table .row-highlight td {
+    background: linear-gradient(90deg, rgba(61,181,74,0.05), rgba(61,181,74,0.03));
+  }
+  .income-amount { font-weight: 800; color: var(--green-dark); font-size: 17px; }
+  .income-year { font-weight: 700; color: var(--dark); }
+  .income-tenge { font-size: 12px; color: var(--gray); font-weight: 400; margin-left: 6px; }
+  .sadik-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--dark); }
+  .sadik-badge .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; }
+  .gift-tag {
+    display: inline-block;
+    background: #fff8e1;
+    color: #e8a020;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+
+  /* ── GIFTS ── */
+  .gifts-section { padding: 72px 40px; background: white; }
+  .gifts-inner { max-width: 1100px; margin: 0 auto; }
+  .gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .gift-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    background: white;
+  }
+  .gift-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(61,181,74,0.15);
+  }
+  .gift-card.featured { border-color: var(--gold); background: linear-gradient(135deg,#fffbf0,white); }
+  .gift-card.featured::before {
+    content: '🔥';
+    position: absolute;
+    top: 12px; right: 12px;
+    font-size: 18px;
+  }
+  .gift-emoji { font-size: 40px; margin-bottom: 12px; }
+  .gift-milestone { font-size: 12px; font-weight: 700; color: var(--green); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .gift-name { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+  .gift-desc { font-size: 12px; color: var(--gray); line-height: 1.4; }
+  .gift-income { font-size: 13px; color: var(--green-dark); font-weight: 700; margin-top: 8px; }
+  .gift-arrow { margin-top: 16px; font-size: 20px; color: var(--green); font-weight: 900; }
+
+  /* ── BENEFITS ── */
+  .benefits-section { padding: 72px 40px; background: var(--dark); }
+  .benefits-inner { max-width: 1100px; margin: 0 auto; }
+  .benefits-inner .section-label { background: rgba(61,181,74,0.15); color: #6ee37a; }
+  .benefits-inner .section-title { color: white; }
+  .benefits-inner .section-sub { color: rgba(255,255,255,0.5); }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .benefit-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    gap: 16px;
+    transition: all 0.2s;
+  }
+  .benefit-card:hover {
+    background: rgba(61,181,74,0.08);
+    border-color: rgba(61,181,74,0.3);
+  }
+  .benefit-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: rgba(61,181,74,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .benefit-text h4 { font-size: 15px; font-weight: 700; color: white; margin-bottom: 5px; }
+  .benefit-text p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+  /* ── STEPS ── */
+  .steps-section { padding: 72px 40px; background: var(--green-light); }
+  .steps-inner { max-width: 1100px; margin: 0 auto; }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .step-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px 24px;
+    border: 1px solid var(--green-mid);
+    position: relative;
+  }
+  .step-num {
+    width: 48px; height: 48px;
+    background: var(--green);
+    color: white;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 20px;
+  }
+  .step-card h4 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .step-card p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 80px 40px;
+    background: linear-gradient(135deg, #0f2417 0%, #1a3d22 50%, #0f2417 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content:'';
+    position:absolute;
+    top:-100px; left:50%;
+    transform:translateX(-50%);
+    width:600px; height:600px;
+    background:radial-gradient(circle,rgba(61,181,74,0.1) 0%,transparent 70%);
+    border-radius:50%;
+  }
+  .cta-inner { max-width: 600px; margin: 0 auto; position:relative; z-index:1; }
+  .cta-section h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    color: white;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .cta-section p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+  .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-tg {
+    background: #229ED9;
+    color: white;
+    padding: 18px 36px;
+    border-radius: 12px;
+    font-family: 'Onest', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 24px rgba(34,158,217,0.4);
+    letter-spacing: -0.3px;
+  }
+  .btn-tg:hover {
+    background: #1a8bc2;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(34,158,217,0.5);
+  }
+  .btn-tg svg { width:24px; height:24px; fill:white; }
+  .btn-demo {
+    background: transparent;
+    color: white;
+    padding: 18px 36px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.4);
+    font-family: 'Onest', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-demo:hover { border-color: white; background: rgba(255,255,255,0.08); }
+  .cta-trust {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .cta-trust-item {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cta-trust-item::before {
+    content: '✓';
+    color: #6ee37a;
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-logo { font-size: 16px; font-weight: 800; color: white; }
+  .footer-logo span { color: var(--green); }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .hero-inner > * { animation: fadeUp 0.6s ease forwards; }
+  .hero-inner > *:nth-child(1){animation-delay:0.1s}
+  .hero-inner > *:nth-child(2){animation-delay:0.2s}
+  .hero-inner > *:nth-child(3){animation-delay:0.3s}
+  .hero-inner > *:nth-child(4){animation-delay:0.4s}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px){
+    .lang-bar{padding:8px 20px}
+    nav{padding:0 20px}
+    .nav-links{display:none}
+    .hero,.who-section,.income-section,.gifts-section,
+    .benefits-section,.steps-section,.cta-section{padding:56px 20px}
+    .breadcrumb{padding:10px 20px}
+    .steps-grid{grid-template-columns:1fr 1fr}
+    footer{padding:32px 20px;flex-direction:column;align-items:flex-start}
+    .hero-stats{gap:28px}
+  }
+  @media(max-width:480px){
+    .steps-grid{grid-template-columns:1fr}
+    .income-tabs{flex-direction:column;width:100%}
+    .lang-bar{flex-wrap:wrap;gap:4px}
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('ru',this)"><span class="lang-flag">🇷🇺</span>RU</button>
+  <button class="lang-btn" onclick="setLang('kz',this)"><span class="lang-flag">🇰🇿</span>KZ</button>
+  <button class="lang-btn" onclick="setLang('uz',this)"><span class="lang-flag">🇺🇿</span>UZ</button>
+  <button class="lang-btn" onclick="setLang('tj',this)"><span class="lang-flag">🇹🇯</span>TJ</button>
+  <button class="lang-btn" onclick="setLang('en',this)"><span class="lang-flag">🇬🇧</span>EN</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="https://ordo.education" class="nav-logo">
+    <span class="nav-logo-text">ordo<span>.education</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="https://ordo.education/#benefits" data-i="nav_sadik">Для садиков</a></li>
+    <li><a href="https://ordo.education/#monitoring" data-i="nav_parents">Родителям</a></li>
+    <li><a href="https://ordogen.education/franch/" data-i="nav_franch">Франшиза</a></li>
+    <li><a href="https://ordo.education/auth/login" data-i="nav_login">Войти</a></li>
+    <li><a href="#cta" class="nav-cta" data-i="nav_partner">Стать партнёром</a></li>
+  </ul>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="https://ordo.education">ordo.education</a>
+  <span>›</span>
+  <strong data-i="breadcrumb">Партнёрская программа ORDO 360</strong>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag" data-i="hero_tag">Партнёрская программа ORDO 360</div>
+    <h1>
+      <span data-i="hero_h1a">Зарабатывайте<br>с </span><span class="green">ORDO 360</span><br>
+      <span data-i="hero_h1b">без вложений</span>
+    </h1>
+    <p class="hero-sub" data-i="hero_sub">
+      Продавайте систему управления детскими садами и центрами —
+      получайте пассивный доход каждый месяц пока садик использует платформу.
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px;">
+      <a href="https://t.me/ordoeducation" target="_blank" class="btn-tg">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.018 9.516c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.26 14.723l-2.948-.924c-.64-.203-.654-.64.136-.953l11.52-4.44c.532-.194 1 .13.594.842z"/></svg>
+        <span data-i="btn_partner">Стать партнёром</span>
+      </a>
+      <a href="https://ordo.education" class="btn-demo" data-i="btn_demo">Посмотреть демо</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">$8 000<span>/мес</span></div>
+        <div class="hero-stat-label" data-i="stat1">доход топ партнёра — 500 садиков</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">$0</div>
+        <div class="hero-stat-label" data-i="stat2">вложений для старта</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">🚗</div>
+        <div class="hero-stat-label" data-i="stat4">подарок — автомобиль от ORDO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFTS -->
+<section class="gifts-section">
+  <div class="gifts-inner">
+    <div class="section-label" data-i="gifts_label">Подарки за достижения</div>
+    <h2 class="section-title" data-i="gifts_title">Достигайте целей —<br>получайте подарки</h2>
+    <p class="section-sub" data-i="gifts_sub">Каждый новый уровень — реальный подарок от ORDO. Дополнительно к ежемесячному доходу.</p>
+    <div class="gifts-grid">
+      <div class="gift-card">
+        <div class="gift-emoji">🎧</div>
+        <div class="gift-milestone" data-i="g1m">10 садиков</div>
+        <div class="gift-name">AirPods</div>
+        <div class="gift-desc" data-i="g1d">Беспроводные наушники Apple</div>
+        
+        <div class="gift-arrow">↑</div>
+      </div>
+      <div class="gift-card">
+        <div class="gift-emoji">📱</div>
+        <div class="gift-milestone" data-i="g2m">100 садиков</div>
+        <div class="gift-name">iPhone 17 Pro Max</div>
+        <div class="gift-desc" data-i="g2d">Флагман Apple последней модели</div>
+        
+        <div class="gift-arrow">↑</div>
+      </div>
+      <div class="gift-card">
+        <div class="gift-emoji">🖥️</div>
+        <div class="gift-milestone" data-i="g3m">200 садиков</div>
+        <div class="gift-name">iPad</div>
+        <div class="gift-desc" data-i="g3d">Планшет Apple для работы</div>
+        
+        <div class="gift-arrow">↑</div>
+      </div>
+      <div class="gift-card">
+        <div class="gift-emoji">💻</div>
+        <div class="gift-milestone" data-i="g4m">300 садиков</div>
+        <div class="gift-name">MacBook</div>
+        <div class="gift-desc" data-i="g4d">Ноутбук Apple для профессионалов</div>
+        
+        <div class="gift-arrow">↑</div>
+      </div>
+      <div class="gift-card featured">
+        <div class="gift-emoji">🚗</div>
+        <div class="gift-milestone" data-i="g5m">500 садиков</div>
+        <div class="gift-name" data-i="g5n">Автомобиль</div>
+        <div class="gift-desc" data-i="g5d">Личный автомобиль от ORDO</div>
+        
+        <div class="gift-arrow">↑</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who-section">
+  <div class="who-inner">
+    <div class="section-label" data-i="who_label">Кто может стать партнёром</div>
+    <h2 class="section-title" data-i="who_title">Вы уже знаете<br>нужных людей</h2>
+    <p class="section-sub" data-i="who_sub">Любой человек связанный с дошкольным образованием — у вас уже есть связи, знания и доверие.</p>
+    <div class="who-grid">
+      <div class="who-card"><div class="who-emoji">👩‍🏫</div><h3 data-i="who1h">Воспитатель</h3><p data-i="who1p">Знаете директоров лично. Ваше слово — лучшая рекомендация</p></div>
+      <div class="who-card"><div class="who-emoji">📚</div><h3 data-i="who2h">Методист</h3><p data-i="who2p">Работаете с несколькими садами. Один визит — несколько клиентов</p></div>
+      <div class="who-card"><div class="who-emoji">🗂️</div><h3 data-i="who3h">Заведующая</h3><p data-i="who3p">Понимаете боли управления изнутри. Продаёте то, в чём убеждены</p></div>
+      <div class="who-card"><div class="who-emoji">👨‍👩‍👧</div><h3 data-i="who4h">Мама / Папа</h3><p data-i="who4p">Ваш ребёнок ходит в сад. Порекомендуйте директору и зарабатывайте</p></div>
+      <div class="who-card"><div class="who-emoji">💼</div><h3 data-i="who5h">Бухгалтер</h3><p data-i="who5p">Знаете финансовые боли садика лучше всех — это ваш главный аргумент</p></div>
+      <div class="who-card"><div class="who-emoji">🏫</div><h3 data-i="who6h">Директор</h3><p data-i="who6p">Подключите свой сад и рекомендуйте коллегам</p></div>
+      <div class="who-card"><div class="who-emoji">📋</div><h3 data-i="who7h">Администратор</h3><p data-i="who7p">Видите хаос в управлении каждый день. Покажите как это решить</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INCOME -->
+<section class="income-section">
+  <div class="income-inner">
+    <div class="section-label" data-i="inc_label">Ваш доход</div>
+    <h2 class="section-title" data-i="inc_title">Сколько вы зарабатываете</h2>
+    <p class="section-sub" data-i="inc_sub">Доход в долларах США. Начисляется ежемесячно пока садик активен. Чем больше садиков — тем выше доход.</p>
+    <div class="income-tabs">
+      <button class="tab-btn active" onclick="showTab('city',this)" data-i="tab_city">🏙️ Город</button>
+      <button class="tab-btn" onclick="showTab('village',this)" data-i="tab_village">🌾 Село</button>
+    </div>
+
+    <div id="city" class="tab-content active">
+      <table class="income-table">
+        <thead><tr>
+          <th data-i="th1">Садиков / центров</th>
+          <th data-i="th2">Доход в месяц</th>
+          <th data-i="th3">Доход в год</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="sadik-badge"><span class="dot"></span>3</span></td><td><span class="income-amount">$24</span><span class="income-tenge">≈ 12 000 ₸</span></td><td><span class="income-year">$288</span></td></tr>
+          <tr><td><span class="sadik-badge"><span class="dot"></span>5</span></td><td><span class="income-amount">$48</span><span class="income-tenge">≈ 24 000 ₸</span></td><td><span class="income-year">$576</span></td></tr>
+          <tr><td><span class="sadik-badge"><span class="dot"></span>10</span></td><td><span class="income-amount">$120</span><span class="income-tenge">≈ 60 000 ₸</span><span class="gift-tag">🎧 AirPods</span></td><td><span class="income-year">$1 440</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>20</span></td><td><span class="income-amount">$272</span><span class="income-tenge">≈ 136 000 ₸</span></td><td><span class="income-year">$3 264</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>40</span></td><td><span class="income-amount">$640</span><span class="income-tenge">≈ 320 000 ₸</span></td><td><span class="income-year">$7 680</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>60</span></td><td><span class="income-amount">$960</span><span class="income-tenge">≈ 480 000 ₸</span></td><td><span class="income-year">$11 520</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>80</span></td><td><span class="income-amount">$1 280</span><span class="income-tenge">≈ 640 000 ₸</span></td><td><span class="income-year">$15 360</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>100</span></td><td><span class="income-amount">$1 600</span><span class="income-tenge">≈ 800 000 ₸</span><span class="gift-tag">📱 iPhone 17 Pro</span></td><td><span class="income-year">$19 200</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>200</span></td><td><span class="income-amount">$3 200</span><span class="income-tenge">≈ 1 600 000 ₸</span><span class="gift-tag">🖥️ iPad</span></td><td><span class="income-year">$38 400</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>300</span></td><td><span class="income-amount">$4 800</span><span class="income-tenge">≈ 2 400 000 ₸</span><span class="gift-tag">💻 MacBook</span></td><td><span class="income-year">$57 600</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>500</span></td><td><span class="income-amount">$8 000</span><span class="income-tenge">≈ 4 000 000 ₸</span><span class="gift-tag">🚗 Авто</span></td><td><span class="income-year">$96 000</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="village" class="tab-content">
+      <table class="income-table">
+        <thead><tr>
+          <th data-i="th1">Садиков / центров</th>
+          <th data-i="th2">Доход в месяц</th>
+          <th data-i="th3">Доход в год</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="sadik-badge"><span class="dot"></span>3</span></td><td><span class="income-amount">$12</span><span class="income-tenge">≈ 6 000 ₸</span></td><td><span class="income-year">$144</span></td></tr>
+          <tr><td><span class="sadik-badge"><span class="dot"></span>5</span></td><td><span class="income-amount">$24</span><span class="income-tenge">≈ 12 000 ₸</span></td><td><span class="income-year">$288</span></td></tr>
+          <tr><td><span class="sadik-badge"><span class="dot"></span>10</span></td><td><span class="income-amount">$60</span><span class="income-tenge">≈ 30 000 ₸</span><span class="gift-tag">🎧 AirPods</span></td><td><span class="income-year">$720</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>20</span></td><td><span class="income-amount">$136</span><span class="income-tenge">≈ 68 000 ₸</span></td><td><span class="income-year">$1 632</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>40</span></td><td><span class="income-amount">$320</span><span class="income-tenge">≈ 160 000 ₸</span></td><td><span class="income-year">$3 840</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>60</span></td><td><span class="income-amount">$480</span><span class="income-tenge">≈ 240 000 ₸</span></td><td><span class="income-year">$5 760</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>80</span></td><td><span class="income-amount">$640</span><span class="income-tenge">≈ 320 000 ₸</span></td><td><span class="income-year">$7 680</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>100</span></td><td><span class="income-amount">$800</span><span class="income-tenge">≈ 400 000 ₸</span><span class="gift-tag">📱 iPhone 17 Pro</span></td><td><span class="income-year">$9 600</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>200</span></td><td><span class="income-amount">$1 600</span><span class="income-tenge">≈ 800 000 ₸</span><span class="gift-tag">🖥️ iPad</span></td><td><span class="income-year">$19 200</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>300</span></td><td><span class="income-amount">$2 400</span><span class="income-tenge">≈ 1 200 000 ₸</span><span class="gift-tag">💻 MacBook</span></td><td><span class="income-year">$28 800</span></td></tr>
+          <tr class="row-highlight"><td><span class="sadik-badge"><span class="dot"></span>500</span></td><td><span class="income-amount">$4 000</span><span class="income-tenge">≈ 2 000 000 ₸</span><span class="gift-tag">🚗 Авто</span></td><td><span class="income-year">$48 000</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--gray);margin-top:12px;" data-i="inc_note">* Курс: 500 ₸ = $1. Доход выплачивается ежемесячно пока привлечённые учреждения остаются активными.</p>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <div class="benefits-inner">
+    <div class="section-label" data-i="ben_label">Что вы получаете</div>
+    <h2 class="section-title" data-i="ben_title">Полная поддержка<br>от ORDO</h2>
+    <p class="section-sub" data-i="ben_sub">Вы не одни. Мы даём всё необходимое чтобы продавать уверенно.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card"><div class="benefit-icon">🎓</div><div class="benefit-text"><h4 data-i="b1h">Обучение и сертификация</h4><p data-i="b1p">Полное обучение по продукту. Станьте сертифицированным партнёром ORDO 360</p></div></div>
+      <div class="benefit-card"><div class="benefit-icon">📋</div><div class="benefit-text"><h4 data-i="b2h">Готовые материалы</h4><p data-i="b2p">Скрипты, презентации, КП — всё уже готово. Просто используйте</p></div></div>
+      <div class="benefit-card"><div class="benefit-icon">💻</div><div class="benefit-text"><h4 data-i="b3h">Демо-доступ</h4><p data-i="b3p">Бесплатный 3-дневный демо для клиентов. Продукт продаёт себя сам</p></div></div>
+      <div class="benefit-card"><div class="benefit-icon">📊</div><div class="benefit-text"><h4 data-i="b4h">Личный кабинет</h4><p data-i="b4p">Видите все свои садики, статус оплат и начисленные доходы онлайн</p></div></div>
+      <div class="benefit-card"><div class="benefit-icon">🎯</div><div class="benefit-text"><h4 data-i="b5h">Лиды от ORDO</h4><p data-i="b5p">Горячие заявки которые сами обратились — передаём активным партнёрам</p></div></div>
+      <div class="benefit-card"><div class="benefit-icon">🛠️</div><div class="benefit-text"><h4 data-i="b6h">Техподдержка за нами</h4><p data-i="b6p">Техническую поддержку клиентов берёт ORDO — вы только находите и рекомендуете</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps-section">
+  <div class="steps-inner">
+    <div class="section-label" data-i="steps_label">Как начать</div>
+    <h2 class="section-title" data-i="steps_title">4 шага до первого дохода</h2>
+    <p class="section-sub" data-i="steps_sub">От регистрации до первой выплаты — за 1–2 недели.</p>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">1</div><h4 data-i="s1h">Регистрация</h4><p data-i="s1p">Пишете в Telegram @ordoeducation и проходите бесплатное обучение</p></div>
+      <div class="step-card"><div class="step-num">2</div><h4 data-i="s2h">Показываете демо</h4><p data-i="s2p">Предлагаете директору садика бесплатный 3-дневный доступ к платформе</p></div>
+      <div class="step-card"><div class="step-num">3</div><h4 data-i="s3h">Садик подключается</h4><p data-i="s3p">Клиент оплачивает подписку — вы получаете первую выплату в долларах</p></div>
+      <div class="step-card"><div class="step-num">4</div><h4 data-i="s4h">Пассивный доход</h4><p data-i="s4p">Каждый месяц автоматически — пока садик активен на платформе</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-inner">
+    <h2 data-i="cta_h">Готовы начать зарабатывать?</h2>
+    <p data-i="cta_p">Регистрация бесплатная. Первая выплата — через 2 недели. Потолка нет.</p>
+    <div class="cta-buttons">
+      <a href="https://t.me/ordoeducation" target="_blank" class="btn-tg">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.018 9.516c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.26 14.723l-2.948-.924c-.64-.203-.654-.64.136-.953l11.52-4.44c.532-.194 1 .13.594.842z"/></svg>
+        <span data-i="btn_partner">Стать партнёром в Telegram</span>
+      </a>
+      <a href="https://ordo.education" class="btn-demo" data-i="btn_demo">Посмотреть демо</a>
+    </div>
+    <div class="cta-trust">
+      <span class="cta-trust-item" data-i="trust1">Бесплатная регистрация</span>
+      <span class="cta-trust-item" data-i="trust2">Официальный договор</span>
+      <span class="cta-trust-item" data-i="trust3">Выплаты на карту / счёт</span>
+      <span class="cta-trust-item" data-i="trust4">Поддержка @ordoeducation</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ordo<span>.education</span>/agent</div>
+  <div class="footer-links">
+    <a href="https://ordo.education/agreement" data-i="f1">Политика конфиденциальности</a>
+    <a href="https://ordo.education/publicoffer" data-i="f2">Договор оферты</a>
+    <a href="https://ordo.education/about" data-i="f3">О нас</a>
+    <a href="https://t.me/ordoeducation" target="_blank" data-i="f4">Telegram</a>
+    <a href="https://ordo.education" data-i="f5">← На главную</a>
+  </div>
+</footer>
+
+<script>
+/* ── TRANSLATIONS ── */
+const T = {
+  ru: {
+    nav_sadik:"Для садиков", nav_parents:"Родителям", nav_franch:"Франшиза",
+    nav_login:"Войти", nav_partner:"Стать партнёром",
+    breadcrumb:"Партнёрская программа ORDO 360",
+    hero_tag:"Партнёрская программа ORDO 360",
+    hero_h1a:"Зарабатывайте\nс ", hero_h1b:"без вложений",
+    hero_sub:"Продавайте систему управления детскими садами — получайте пассивный доход каждый месяц пока садик использует платформу.",
+    btn_partner:"Стать партнёром в Telegram", btn_demo:"Посмотреть демо",
+    stat1:"доход топ партнёра — 500 садиков", stat4:"подарок — автомобиль от ORDO", stat2:"вложений для старта", stat3:"",
+    who_label:"Кто может стать партнёром", who_title:"Вы уже знаете\nнужных людей",
+    who_sub:"Любой человек связанный с дошкольным образованием — у вас уже есть связи, знания и доверие.",
+    who1h:"Воспитатель", who1p:"Знаете директоров лично. Ваше слово — лучшая рекомендация",
+    who2h:"Методист", who2p:"Работаете с несколькими садами. Один визит — несколько клиентов",
+    who3h:"Заведующая", who3p:"Понимаете боли управления изнутри. Продаёте то, в чём убеждены",
+    who4h:"Мама / Папа", who4p:"Ваш ребёнок ходит в сад. Порекомендуйте директору и зарабатывайте",
+    who5h:"Бухгалтер", who5p:"Знаете финансовые боли садика лучше всех — это ваш главный аргумент",
+    who6h:"Директор", who6p:"Подключите свой сад и рекомендуйте коллегам",
+    who7h:"Администратор", who7p:"Видите хаос в управлении каждый день. Покажите как это решить",
+    inc_label:"Ваш доход", inc_title:"Сколько вы зарабатываете",
+    inc_sub:"Доход в долларах США. Начисляется ежемесячно пока садик активен.",
+    tab_city:"🏙️ Город", tab_village:"🌾 Село",
+    th1:"Садиков / центров", th2:"Доход в месяц", th3:"Доход в год",
+    inc_note:"* Курс: 500 ₸ = $1. Доход выплачивается ежемесячно пока учреждения остаются активными.",
+    gifts_label:"Подарки за достижения", gifts_title:"Достигайте целей —\nполучайте подарки",
+    gifts_sub:"Каждый новый уровень — реальный подарок от ORDO. Дополнительно к доходу.",
+    g1m:"10 садиков", g1d:"Беспроводные наушники Apple",
+    g2m:"100 садиков", g2d:"Флагман Apple последней модели",
+    g3m:"200 садиков", g3d:"Планшет Apple для работы",
+    g4m:"300 садиков", g4d:"Ноутбук Apple для профессионалов",
+    g5m:"500 садиков", g5n:"Автомобиль", g5d:"Личный автомобиль от ORDO",
+    ben_label:"Что вы получаете", ben_title:"Полная поддержка\nот ORDO", ben_sub:"Вы не одни. Мы даём всё необходимое для уверенных продаж.",
+    b1h:"Обучение и сертификация", b1p:"Полное обучение по продукту и партнёрская сертификация",
+    b2h:"Готовые материалы", b2p:"Скрипты, презентации, КП — всё уже готово",
+    b3h:"Демо-доступ", b3p:"Бесплатный 3-дневный демо для клиентов. Продукт продаёт себя",
+    b4h:"Личный кабинет", b4p:"Видите все свои садики, оплаты и доходы онлайн",
+    b5h:"Лиды от ORDO", b5p:"Горячие заявки передаём активным партнёрам",
+    b6h:"Техподдержка за нами", b6p:"Техподдержку клиентов берёт ORDO — вы только рекомендуете",
+    steps_label:"Как начать", steps_title:"4 шага до первого дохода", steps_sub:"От регистрации до первой выплаты — за 1–2 недели.",
+    s1h:"Регистрация", s1p:"Пишете в Telegram @ordoeducation и проходите бесплатное обучение",
+    s2h:"Показываете демо", s2p:"Предлагаете директору садика бесплатный 3-дневный доступ",
+    s3h:"Садик подключается", s3p:"Клиент оплачивает — вы получаете первую выплату в $",
+    s4h:"Пассивный доход", s4p:"Каждый месяц автоматически — пока садик активен",
+    cta_h:"Готовы начать зарабатывать?", cta_p:"Регистрация бесплатная. Первая выплата — через 2 недели. Потолка нет.",
+    trust1:"Бесплатная регистрация", trust2:"Официальный договор", trust3:"Выплаты на карту / счёт", trust4:"Поддержка @ordoeducation",
+    f1:"Политика конфиденциальности", f2:"Договор оферты", f3:"О нас", f4:"Telegram", f5:"← На главную"
+  },
+  kz: {
+    nav_sadik:"Балабақшаларға", nav_parents:"Ата-аналарға", nav_franch:"Франшиза",
+    nav_login:"Кіру", nav_partner:"Серіктес болу",
+    breadcrumb:"ORDO 360 Серіктестік бағдарламасы",
+    hero_tag:"ORDO 360 Серіктестік бағдарламасы",
+    hero_h1a:"Табыс табыңыз\n", hero_h1b:"салымсыз",
+    hero_sub:"Балабақша басқару жүйесін сатыңыз — платформа пайдаланылып тұрған уақытта ай сайын пассивтік табыс алыңыз.",
+    btn_partner:"Telegram арқылы серіктес болу", btn_demo:"Демоны көру",
+    stat1:"500 балабақша — топ серіктестің табысы", stat4:"сыйлық — ORDO-дан автомобиль", stat2:"бастауға салым жоқ", stat3:"",
+    who_label:"Кім серіктес бола алады", who_title:"Сіз керекті\nадамдарды білесіз",
+    who_sub:"Мектепке дейінгі білім беруге байланысты кез келген адам — сізде байланыс, білім және сенім бар.",
+    who1h:"Тәрбиеші", who1p:"Директорларды жеке білесіз. Сіздің сөзіңіз — ең жақсы жарнама",
+    who2h:"Әдіскер", who2p:"Бірнеше балабақшамен жұмыс жасайсыз. Бір бару — бірнеше клиент",
+    who3h:"Меңгеруші", who3p:"Басқарудың ауырлықтарын іштен түсінесіз",
+    who4h:"Ата-ана", who4p:"Балаңыз балабақшаға барады. Директорға ұсыныңыз және табыс табыңыз",
+    who5h:"Бухгалтер", who5p:"Балабақшаның қаржылық ауырлықтарын жақсы білесіз",
+    who6h:"Директор", who6p:"Өз балабақшаңызды қосыңыз және әріптестерге ұсыныңыз",
+    who7h:"Әкімші", who7p:"Басқарудағы хаосты күнде көресіз. Оны шешуді көрсетіңіз",
+    inc_label:"Сіздің табысыңыз", inc_title:"Қанша табасыз",
+    inc_sub:"АҚШ долларындағы табыс. Балабақша белсенді болған кезде ай сайын есептеледі.",
+    tab_city:"🏙️ Қала", tab_village:"🌾 Ауыл",
+    th1:"Балабақша / орталық саны", th2:"Айлық табыс", th3:"Жылдық табыс",
+    inc_note:"* Бағам: 500 ₸ = $1. Табыс мекемелер белсенді болған кезде ай сайын төленеді.",
+    gifts_label:"Жетістіктер үшін сыйлықтар", gifts_title:"Мақсаттарға жетіңіз —\nсыйлықтар алыңыз",
+    gifts_sub:"Әр жаңа деңгей — ORDO-дан нақты сыйлық. Ай сайынғы табысқа қосымша.",
+    g1m:"10 балабақша", g1d:"Apple сымсыз құлаққаптары",
+    g2m:"100 балабақша", g2d:"Apple флагманы соңғы модель",
+    g3m:"200 балабақша", g3d:"Жұмыс үшін Apple планшеті",
+    g4m:"300 балабақша", g4d:"Кәсіпқойлар үшін Apple ноутбугі",
+    g5m:"500 балабақша", g5n:"Автомобиль", g5d:"ORDO компаниясынан жеке автомобиль",
+    ben_label:"Не аласыз", ben_title:"ORDO-дан толық\nқолдау", ben_sub:"Сіз жалғыз емессіз. Біз сенімді сатуға қажет барлығын береміз.",
+    b1h:"Оқыту және сертификация", b1p:"Өнім бойынша толық оқыту және серіктестік сертификаты",
+    b2h:"Дайын материалдар", b2p:"Скриптер, презентациялар, КП — бәрі дайын",
+    b3h:"Демо-қолжетімділік", b3p:"Клиенттерге тегін 3 күндік демо. Өнім өзін өзі сатады",
+    b4h:"Жеке кабинет", b4p:"Барлық балабақшаларыңызды, төлемдер мен табыстарды онлайн көресіз",
+    b5h:"ORDO-дан лидтер", b5p:"Кіріс өтінімдерді белсенді серіктестерге береміз",
+    b6h:"Техникалық қолдау бізде", b6p:"Клиенттерге техникалық қолдауды ORDO алады",
+    steps_label:"Қалай бастау керек", steps_title:"Алғашқы табысқа дейін\n4 қадам", steps_sub:"Тіркелуден алғашқы төлемге дейін — 1–2 аптада.",
+    s1h:"Тіркелу", s1p:"Telegram @ordoeducation-ға жазыңыз және тегін оқудан өтіңіз",
+    s2h:"Демо көрсетіңіз", s2p:"Балабақша директорына тегін 3 күндік қолжетімділік ұсыныңыз",
+    s3h:"Балабақша қосылады", s3p:"Клиент төлейді — сіз алғашқы $ төлемді аласыз",
+    s4h:"Пассивтік табыс", s4p:"Балабақша белсенді болған кезде ай сайын автоматты түрде",
+    cta_h:"Табыс табуға дайынсыз ба?", cta_p:"Тіркелу тегін. Алғашқы төлем — 2 аптадан кейін. Шегі жоқ.",
+    trust1:"Тегін тіркелу", trust2:"Ресми шарт", trust3:"Картаға / шотқа төлемдер", trust4:"Қолдау @ordoeducation",
+    f1:"Құпиялылық саясаты", f2:"Оферта шарты", f3:"Біз туралы", f4:"Telegram", f5:"← Басты бетке"
+  },
+  uz: {
+    nav_sadik:"Bog'chalar uchun", nav_parents:"Ota-onalarga", nav_franch:"Fransshiza",
+    nav_login:"Kirish", nav_partner:"Hamkor bo'lish",
+    breadcrumb:"ORDO 360 Hamkorlik dasturi",
+    hero_tag:"ORDO 360 Hamkorlik dasturi",
+    hero_h1a:"Daromad oling\n", hero_h1b:"investisiyasiz",
+    hero_sub:"Bog'chalar boshqaruv tizimini soting — platformadan foydalanilayotgan vaqt davomida har oy passiv daromad oling.",
+    btn_partner:"Telegramda hamkor bo'lish", btn_demo:"Demoni ko'rish",
+    stat1:"500 bog'cha — top hamkor daromadi", stat4:"sovg'a — ORDO'dan avtomobil", stat2:"boshlash uchun investitsiya yo'q", stat3:"",
+    who_label:"Kim hamkor bo'la oladi", who_title:"Siz kerakli\nodamlarni bilasiz",
+    who_sub:"Maktabgacha ta'lim bilan bog'liq har qanday kishi — sizda aloqalar, bilim va ishonch bor.",
+    who1h:"Tarbiyachi", who1p:"Direktorlarni shaxsan bilasiz. Sizning so'zingiz — eng yaxshi tavsiya",
+    who2h:"Metodist", who2p:"Bir necha bog'cha bilan ishlaysiz. Bir tashrif — bir necha mijoz",
+    who3h:"Mudira", who3p:"Boshqaruv muammolarini ichidan tushunasiz",
+    who4h:"Ota-ona", who4p:"Bolangiz bog'chaga boradi. Direktarga tavsiya qiling va daromad oling",
+    who5h:"Buxgalter", who5p:"Bog'chaning moliyaviy muammolarini yaxshi bilasiz",
+    who6h:"Direktor", who6p:"O'z bog'changizni ulang va hamkasblaringizga tavsiya qiling",
+    who7h:"Administrator", who7p:"Boshqaruvidagi xaosni har kuni ko'rasiz. Uni hal qilishni ko'rsating",
+    inc_label:"Sizning daromadingiz", inc_title:"Qancha daromad olasiz",
+    inc_sub:"AQSh dollaridagi daromad. Bog'cha faol bo'lgan vaqt davomida har oy hisoblanadi.",
+    tab_city:"🏙️ Shahar", tab_village:"🌾 Qishloq",
+    th1:"Bog'cha / markazlar soni", th2:"Oylik daromad", th3:"Yillik daromad",
+    inc_note:"* Kurs: 500 ₸ = $1. Daromad muassasalar faol bo'lgan vaqt davomida har oy to'lanadi.",
+    gifts_label:"Yutuqlar uchun sovg'alar", gifts_title:"Maqsadlarga erishing —\nsovg'alar oling",
+    gifts_sub:"Har yangi daraja — ORDO'dan haqiqiy sovg'a. Oylik daromadga qo'shimcha.",
+    g1m:"10 bog'cha", g1d:"Apple simsiz quloqchinlari",
+    g2m:"100 bog'cha", g2d:"Apple so'nggi flagmani",
+    g3m:"200 bog'cha", g3d:"Ish uchun Apple plansheti",
+    g4m:"300 bog'cha", g4d:"Mutaxassislar uchun Apple noutbuki",
+    g5m:"500 bog'cha", g5n:"Avtomobil", g5d:"ORDO kompaniyasidan shaxsiy avtomobil",
+    ben_label:"Nima olasiz", ben_title:"ORDO'dan to'liq\nqo'llab-quvvatlash", ben_sub:"Siz yolg'iz emassiz. Biz muvaffaqiyatli sotuv uchun kerak bo'lgan hamma narsani beramiz.",
+    b1h:"O'qitish va sertifikatsiya", b1p:"Mahsulot bo'yicha to'liq o'qitish va hamkorlik sertifikati",
+    b2h:"Tayyor materiallar", b2p:"Skriptlar, taqdimotlar, KP — hamma narsa tayyor",
+    b3h:"Demo kirish", b3p:"Mijozlar uchun bepul 3 kunlik demo. Mahsulot o'zini o'zi sotadi",
+    b4h:"Shaxsiy kabinet", b4p:"Barcha bog'chalaringizni, to'lovlar va daromadlarni onlayn ko'rasiz",
+    b5h:"ORDO'dan lidlar", b5p:"Kiruvchi so'rovlarni faol hamkorlarga beramiz",
+    b6h:"Texnik qo'llab-quvvatlash bizda", b6p:"Mijozlarga texnik qo'llab-quvvatlashni ORDO oladi",
+    steps_label:"Qanday boshlash kerak", steps_title:"Birinchi daromadgacha\n4 qadam", steps_sub:"Ro'yxatdan o'tishdan birinchi to'lovgacha — 1-2 hafta ichida.",
+    s1h:"Ro'yxatdan o'tish", s1p:"Telegram @ordoeducation'ga yozing va bepul o'qishdan o'ting",
+    s2h:"Demo ko'rsating", s2p:"Bog'cha direktoriga bepul 3 kunlik kirish taklif qiling",
+    s3h:"Bog'cha ulanadi", s3p:"Mijoz to'laydi — siz birinchi $ to'lovni olasiz",
+    s4h:"Passiv daromad", s4p:"Bog'cha faol bo'lgan vaqt davomida har oy avtomatik",
+    cta_h:"Daromad olishga tayyormisiz?", cta_p:"Ro'yxatdan o'tish bepul. Birinchi to'lov — 2 haftadan keyin. Chek yo'q.",
+    trust1:"Bepul ro'yxatdan o'tish", trust2:"Rasmiy shartnoma", trust3:"Karta / hisobga to'lovlar", trust4:"Qo'llab-quvvatlash @ordoeducation",
+    f1:"Maxfiylik siyosati", f2:"Oferta shartnomasi", f3:"Biz haqimizda", f4:"Telegram", f5:"← Bosh sahifaga"
+  },
+  tj: {
+    nav_sadik:"Барои боғчаҳо", nav_parents:"Волидайн", nav_franch:"Франшиза",
+    nav_login:"Вуруд", nav_partner:"Шарик шудан",
+    breadcrumb:"Барномаи шарикии ORDO 360",
+    hero_tag:"Барномаи шарикии ORDO 360",
+    hero_h1a:"Даромад гиред\n", hero_h1b:"бе сармоягузорӣ",
+    hero_sub:"Системаи идоракунии боғчаҳоро фурӯшед — ҳар моҳ даромади пассивӣ гиред.",
+    btn_partner:"Дар Telegram шарик шавед", btn_demo:"Деморо бинед",
+    stat1:"500 боғча — даромади беҳтарин шарик", stat4:"тӯҳфа — автомобил аз ORDO", stat2:"сармоягузорӣ лозим нест", stat3:"",
+    who_label:"Кӣ шарик шуда метавонад", who_title:"Шумо одамони\nлозимиро медонед",
+    who_sub:"Ҳар кас бо таҳсилоти мактабӣ алоқаманд — шумо алоқа, дониш ва эътимод доред.",
+    who1h:"Тарбиятгар", who1p:"Мудиронро шахсан мешиносед. Суханатон — беҳтарин тавсия",
+    who2h:"Методист", who2p:"Бо чанд боғча кор мекунед. Як ташриф — чанд мизоҷ",
+    who3h:"Мудира", who3p:"Мушкилоти идоракуниро аз дарун мефаҳмед",
+    who4h:"Падару Модар", who4p:"Кӯдакатон боғча меравад. Ба мудир тавсия диҳед ва даромад гиред",
+    who5h:"Ҳисобдор", who5p:"Мушкилоти молии боғчаро беҳтар аз ҳама медонед",
+    who6h:"Мудир", who6p:"Боғчаи худро пайваст кунед ва ба ҳамкорон тавсия диҳед",
+    who7h:"Маъмур", who7p:"Бесарусомониро дар идоракунӣ ҳар рӯз мебинед",
+    inc_label:"Даромади шумо", inc_title:"Чӣ қадар даромад мегиред",
+    inc_sub:"Даромад бо доллари ИМА. Ҳар моҳ то вақте боғча фаъол аст ҳисоб мешавад.",
+    tab_city:"🏙️ Шаҳр", tab_village:"🌾 Деҳот",
+    th1:"Шумораи боғчаҳо", th2:"Даромади моҳона", th3:"Даромади солона",
+    inc_note:"* Курс: 500 ₸ = $1. Даромад ҳар моҳ то вақте муассисаҳо фаъол ҳастанд пардохт мешавад.",
+    gifts_label:"Тӯҳфаҳо барои дастовардҳо", gifts_title:"Ба мақсадҳо расед —\nтӯҳфа гиред",
+    gifts_sub:"Ҳар сатҳи нав — тӯҳфаи воқеӣ аз ORDO. Иловатан ба даромади моҳона.",
+    g1m:"10 боғча", g1d:"Гӯшкҳои беэфири Apple",
+    g2m:"100 боғча", g2d:"Флагмани охирини Apple",
+    g3m:"200 боғча", g3d:"Планшети Apple барои кор",
+    g4m:"300 боғча", g4d:"Ноутбуки Apple барои касбкорон",
+    g5m:"500 боғча", g5n:"Автомобил", g5d:"Автомобили шахсӣ аз ORDO",
+    ben_label:"Чӣ мегиред", ben_title:"Дастгирии пурраи\nORDO", ben_sub:"Шумо танҳо нестед. Мо ҳамаи зарурро барои фурӯши боэтимод медиҳем.",
+    b1h:"Омӯзиш ва сертификатсия", b1p:"Омӯзиши пурра оид ба маҳсулот ва сертификати шарик",
+    b2h:"Маводҳои тайёр", b2p:"Скриптҳо, презентатсияҳо, КП — ҳамааш тайёр",
+    b3h:"Дастрасии демо", b3p:"Демои ройгони 3-рӯза барои мизоҷон. Маҳсулот худаш мефурӯшад",
+    b4h:"Кабинети шахсӣ", b4p:"Ҳамаи боғчаҳо, пардохтҳо ва даромадҳоятонро онлайн мебинед",
+    b5h:"Лидҳо аз ORDO", b5p:"Дархостҳои воридотиро ба шарикони фаъол медиҳем",
+    b6h:"Дастгирии техникӣ пеши мо", b6p:"Дастгирии техникии мизоҷонро ORDO мегирад",
+    steps_label:"Чӣ тавр оғоз кард", steps_title:"4 қадам то\nаввалин даромад", steps_sub:"Аз сабти ном то аввалин пардохт — 1-2 ҳафта.",
+    s1h:"Сабти ном", s1p:"Ба Telegram @ordoeducation нависед ва омӯзиши ройгонро гузаред",
+    s2h:"Демо нишон диҳед", s2p:"Ба мудири боғча дастрасии ройгони 3-рӯзаро пешниҳод кунед",
+    s3h:"Боғча пайваст мешавад", s3p:"Мизоҷ мепардозад — шумо аввалин $ -ро мегиред",
+    s4h:"Даромади пассивӣ", s4p:"Ҳар моҳ ба таври худкор — то вақте боғча фаъол аст",
+    cta_h:"Барои гирифтани даромад омодаед?", cta_p:"Сабти ном ройгон. Аввалин пардохт — баъди 2 ҳафта. Маҳдудият нест.",
+    trust1:"Сабти номи ройгон", trust2:"Шартномаи расмӣ", trust3:"Пардохт ба корт / ҳисоб", trust4:"Дастгирӣ @ordoeducation",
+    f1:"Сиёсати махфият", f2:"Шартномаи оферта", f3:"Дар бораи мо", f4:"Telegram", f5:"← Ба саҳифаи асосӣ"
+  },
+  en: {
+    nav_sadik:"For Kindergartens", nav_parents:"For Parents", nav_franch:"Franchise",
+    nav_login:"Login", nav_partner:"Become a Partner",
+    breadcrumb:"ORDO 360 Partner Program",
+    hero_tag:"ORDO 360 Partner Program",
+    hero_h1a:"Earn with\n", hero_h1b:"zero investment",
+    hero_sub:"Sell the leading kindergarten management system and earn passive income every month as long as the kindergarten uses the platform.",
+    btn_partner:"Become a Partner on Telegram", btn_demo:"View Demo",
+    stat1:"top partner income — 500 kindergartens", stat4:"gift — car from ORDO", stat2:"investment to start", stat3:"",
+    who_label:"Who can become a partner", who_title:"You already know\nthe right people",
+    who_sub:"Anyone connected to early childhood education — you already have the contacts, knowledge and trust.",
+    who1h:"Teacher", who1p:"You know directors personally. Your recommendation is the best advertising",
+    who2h:"Methodologist", who2p:"You work with several kindergartens. One visit — multiple clients",
+    who3h:"Head Teacher", who3p:"You understand management pain points from the inside",
+    who4h:"Mom / Dad", who4p:"Your child attends a kindergarten. Recommend to the director and earn",
+    who5h:"Accountant", who5p:"You know the financial pain points of kindergartens better than anyone",
+    who6h:"Director", who6p:"Connect your own kindergarten and recommend to colleagues",
+    who7h:"Administrator", who7p:"You see management chaos every day. Show how to solve it",
+    inc_label:"Your income", inc_title:"How much you earn",
+    inc_sub:"Income in US dollars. Paid monthly while the kindergarten is active.",
+    tab_city:"🏙️ City", tab_village:"🌾 Rural",
+    th1:"Kindergartens / Centers", th2:"Monthly Income", th3:"Annual Income",
+    inc_note:"* Rate: 500 ₸ = $1. Income is paid monthly while connected institutions remain active.",
+    gifts_label:"Gifts for achievements", gifts_title:"Reach your goals —\nget valuable gifts",
+    gifts_sub:"Each new level — a real gift from ORDO. In addition to your monthly income.",
+    g1m:"10 kindergartens", g1d:"Apple wireless earphones",
+    g2m:"100 kindergartens", g2d:"Latest Apple flagship phone",
+    g3m:"200 kindergartens", g3d:"Apple tablet for work",
+    g4m:"300 kindergartens", g4d:"Apple laptop for professionals",
+    g5m:"500 kindergartens", g5n:"Car", g5d:"Personal car from ORDO",
+    ben_label:"What you get", ben_title:"Full support\nfrom ORDO", ben_sub:"You are not alone. We provide everything needed to sell with confidence.",
+    b1h:"Training & Certification", b1p:"Full product training and official ORDO 360 partner certification",
+    b2h:"Ready-made materials", b2p:"Scripts, presentations, proposals — everything is ready to use",
+    b3h:"Demo access", b3p:"Free 3-day demo for your clients. The product sells itself",
+    b4h:"Personal dashboard", b4p:"See all your kindergartens, payment statuses and earnings online",
+    b5h:"Leads from ORDO", b5p:"Incoming requests are passed to our most active partners",
+    b6h:"Tech support on us", b6p:"Technical support for clients is handled entirely by ORDO",
+    steps_label:"How to start", steps_title:"4 steps to your first income", steps_sub:"From registration to first payment — within 1–2 weeks.",
+    s1h:"Register", s1p:"Message @ordoeducation on Telegram and complete the free training",
+    s2h:"Show the demo", s2p:"Offer the kindergarten director a free 3-day platform demo",
+    s3h:"Kindergarten joins", s3p:"Client pays — you receive your first $ payment",
+    s4h:"Passive income", s4p:"Every month automatically — as long as the kindergarten is active",
+    cta_h:"Ready to start earning?", cta_p:"Registration is free. First payment in 2 weeks. No income cap.",
+    trust1:"Free registration", trust2:"Official contract", trust3:"Payments to card / account", trust4:"Support @ordoeducation",
+    f1:"Privacy Policy", f2:"Public Offer", f3:"About Us", f4:"Telegram", f5:"← Back to Main"
+  }
+};
+
+function setLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const t = T[lang];
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const key = el.getAttribute('data-i');
+    if (t[key] !== undefined) {
+      el.textContent = t[key];
+    }
+  });
+  document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
+}
+
+function showTab(tab, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
