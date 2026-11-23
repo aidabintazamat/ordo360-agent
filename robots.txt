@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aidabintazamat.github.io/ordo360-agent/sitemap.xml
